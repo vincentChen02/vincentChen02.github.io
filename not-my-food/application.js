@@ -14,7 +14,7 @@ System.register([], function (_export, _context) {
       _export("Application", Application = /*#__PURE__*/function () {
         function Application() {
           _classCallCheck(this, Application);
-          this.settingsPath = 'src/settings.json?v=4d82090d4004';
+          this.settingsPath = 'src/settings.json?v=47584a8c3add';
           this.showFPS = false;
         }
         _createClass(Application, [{
