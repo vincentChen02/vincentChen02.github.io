@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+
+  <title>不是我吃的！ · 偷吃大冒险 3.2</title>
+
+  <!--http://www.html5rocks.com/en/mobile/mobifying/-->
+  <meta name="viewport"
+        content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1"/>
+
+  <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- force webkit on 360 -->
+  <meta name="renderer" content="webkit"/>
+  <meta name="force-rendering" content="webkit"/>
+  <!-- force edge on IE -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <!-- force full screen on some browser -->
+  <meta name="full-screen" content="yes"/>
+  <meta name="x5-fullscreen" content="true"/>
+  <meta name="360-fullscreen" content="true"/>
+
+  <!--fix fireball/issues/3568 -->
+  <!--<meta name="browsermode" content="application">-->
+  <meta name="x5-page-mode" content="app">
+
+  <!--<link rel="apple-touch-icon" href=".png" />-->
+  <!--<link rel="apple-touch-icon-precomposed" href=".png" />-->
+
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+
+</head>
+<body><!-- kitchen splash --><section id="kitchen-start" role="status" style="position:fixed;inset:0;z-index:99999;background:#10283a;color:#fff3d7;display:flex;align-items:center;justify-content:center;pointer-events:none">
+<div style="max-width:460px;padding:18px 24px;line-height:1.65;font-size:16px">
+<strong style="font-size:18px;color:#66dfd6">不是我吃的！ · 3.2</strong>
+<h2 id="kitchen-title" style="margin:7px 0 4px;color:#ffcb55;font-size:24px">请用浏览器打开游戏</h2>
+<div id="kitchen-note">如果这里一直不动，当前预览可能没有启用游戏脚本。</div>
+<p id="kitchen-tip" style="margin:14px 0 0;color:#b9d9db">游戏需要 JavaScript 和 WebGL。若一直停在这里，请复制本页网址到 Safari 或 Chrome 打开。</p>
+</div></section><script>(function watchStartup(offline){
+    var card=document.getElementById('kitchen-start');
+    var title=document.getElementById('kitchen-title');
+    var note=document.getElementById('kitchen-note');
+    var tip=document.getElementById('kitchen-tip');
+    title.textContent='正在布置夜宵厨房…';
+    note.textContent='首次打开需要几秒钟';
+    tip.hidden=true;
+    var start=Date.now(),warning=false;
+    function fail(reason){
+        if(!card.isConnected)return;
+        warning=true;tip.hidden=false;
+        title.textContent='游戏还没打开';
+        note.textContent=reason;
+    }
+    window.addEventListener('error',function(e){
+        var target=e.target;
+        if(target&&target.tagName==='SCRIPT'){
+            fail(/^blob:/.test(target.src)?'未能加载附件内的脚本。请改用游戏网页链接。':'游戏脚本加载失败。请检查网络或重新打开完整文件。');
+        }
+    },true);
+    document.addEventListener('securitypolicyviolation',function(e){
+        if(e.blockedURI&&/^blob(:|$)/.test(e.blockedURI))fail('当前页面限制了内嵌资源。请改用游戏网页链接。');
+    });
+    var loop=setInterval(function(){
+        var d=window.cc&&window.cc.director;
+        var scene=d&&d.getScene&&d.getScene();
+        if(scene&&scene.getChildByName('Canvas')){
+            clearInterval(loop);
+            card.remove();
+            return;
+        }
+        if(!warning&&Date.now()-start>12000){
+            fail(offline?'当前预览可能限制了脚本或 3D 画面。可以试试游戏网页链接。':'请检查网络，或从菜单选择用系统浏览器打开。首次加载也可能需要更长时间。');
+        }
+        if(Date.now()-start>120000)clearInterval(loop);
+    },100);
+})(false);</script><!-- end kitchen splash -->
+  <div id="GameDiv" cc_exact_fit_screen="true">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
+      </div>
+    </div>
+  
+
+<!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.js" charset="utf-8"> </script>
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    System.import('./index.js').catch(function(err) { console.error(err); })
+</script>
+
+</body>
+</html>
