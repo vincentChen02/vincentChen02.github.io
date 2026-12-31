@@ -14,7 +14,7 @@ System.register([], function (_export, _context) {
       _export("Application", Application = /*#__PURE__*/function () {
         function Application() {
           _classCallCheck(this, Application);
-          this.settingsPath = 'src/settings.json';
+          this.settingsPath = 'src/settings.json?v=4d82090d4004';
           this.showFPS = false;
         }
         _createClass(Application, [{
@@ -54,6 +54,10 @@ System.register([], function (_export, _context) {
     dv.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;width:100dvw;height:100dvh';
     document.body.appendChild(dv);
     root.style.overflow=document.body.style.overflow='hidden';
+    // Signal before the first gesture that dragging the play surface is game input.
+    root.style.overscrollBehavior=document.body.style.overscrollBehavior='none';
+    frame.style.touchAction='none';
+    frame.style.setProperty('-webkit-touch-callout','none');
     frame.style.position='absolute';
     frame.style.transformOrigin='0 0';
     function shortest(...sizes){
